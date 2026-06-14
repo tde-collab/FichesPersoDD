@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grimoire — Fiche de perso D&D 2024</title>
+<style>
+  :root{
+    --bg:#14180E; --panel:#1E2415; --panel2:#272F1B; --line:#3C4628;
+    --ink:#EAE6D7; --dim:#A6AE8C; --moss:#93B25C; --mossDk:#5F7A38;
+    --gold:#CBA63E; --conc:#D77150; --atk:#6FA8D0; --sav:#BC8FD2; --soin:#93B25C;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:15px;line-height:1.45}
+  .wrap{max-width:760px;margin:0 auto}
+  h1,h2,h3{font-family:Georgia,'Times New Roman',serif;margin:0}
+  header{padding:12px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:20}
+  .hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  select,input,textarea{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+  select{flex:1;min-width:120px;font-weight:700}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--moss)}
+  button{font:inherit;font-size:13px;font-weight:600;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:7px 11px}
+  button:hover{border-color:var(--moss)}
+  button.ghost{background:transparent;color:var(--dim)}
+  .icon{padding:7px 9px}
+  nav{display:flex;gap:4px;padding:8px 12px 0;overflow-x:auto;position:sticky;top:55px;background:var(--bg);z-index:10}
+  nav button{flex-shrink:0;border:none;border-radius:8px 8px 0 0;border-bottom:2px solid transparent;background:transparent;color:var(--dim)}
+  nav button.on{background:var(--panel2);color:var(--moss);border-bottom-color:var(--moss)}
+  main{background:var(--panel2);padding:14px 16px 60px;min-height:70vh;border-radius:0 12px 0 0}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+  .ptitle{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin-bottom:8px}
+  .ptitle .sub{margin-left:auto;font-size:11.5px;color:var(--dim);font-weight:400}
+  h3.sec{font-size:16px;color:var(--moss);margin:6px 0 8px}
+  .grid{display:grid;gap:8px}
+  .g-stats{grid-template-columns:repeat(auto-fit,minmax(74px,1fr))}
+  .stat{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:7px 4px;text-align:center}
+  .stat .v{font-size:19px;font-weight:800;font-family:ui-monospace,monospace}
+  .stat .l{font-size:9.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.3px;margin-top:1px}
+  .pips{display:flex;gap:6px;flex-wrap:wrap}
+  .pip{width:24px;height:24px;border-radius:6px;border:1.5px solid var(--line);background:transparent;cursor:pointer;padding:0}
+  .pip.on{background:var(--moss);border-color:var(--moss)}
+  .pip.gold.on{background:var(--gold);border-color:var(--gold)}
+  .chip{width:24px;height:24px;border-radius:6px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer;font-size:14px;line-height:1;padding:0}
+  .mono{font-family:ui-monospace,monospace}.dim{color:var(--dim)}.small{font-size:12px}
+  .row{display:flex;align-items:center;gap:8px}.between{justify-content:space-between}.mt{margin-top:8px}
+  .conc-on{display:flex;align-items:center;gap:8px;justify-content:space-between;background:#2A1C16;border:1px solid var(--conc);border-radius:10px;padding:8px 12px;margin-bottom:12px}
+  .conc-off{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--dim);font-size:13px;margin-bottom:12px}
+  .item{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:7px}
+  .item.active{background:#2A1C16;border-color:var(--conc)}
+  .line1{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  input.nm{flex:1;min-width:90px;font-weight:700;background:transparent;border:none;border-bottom:1px solid transparent;border-radius:0;padding:2px 0}
+  input.nm:focus{border-bottom-color:var(--moss)}
+  input.s{width:46px;text-align:center}
+  textarea.d{width:100%;resize:vertical;min-height:34px;font-size:13px;color:var(--dim);margin-top:5px}
+  .jetsel{font-size:12px;font-weight:700}
+  .att{color:var(--atk)}.sav{color:var(--sav)}.soin{color:var(--soin)}.none{color:var(--dim)}
+  .star{font-size:18px;line-height:1;background:none;border:none;cursor:pointer;padding:0;color:var(--line)}
+  .star.on{color:var(--gold)}
+  .cbtn{font-size:11px;padding:4px 7px;border-radius:6px}.cbtn.on{background:var(--conc);border-color:var(--conc);color:#14180E}
+  .del{color:var(--conc);background:transparent;border:none;cursor:pointer;font-size:16px;padding:2px 4px}
+  .addbtn{width:100%;background:transparent;border:1px dashed var(--mossDk);color:var(--moss);padding:9px;border-radius:9px;margin-top:4px}
+  .coins{display:flex;gap:6px;flex-wrap:wrap}
+  .coin{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center;min-width:56px}
+  .coin .l{font-size:10px;color:var(--dim)}.coin .v{font-size:16px;font-weight:800;font-family:ui-monospace,monospace}.coin .b{display:flex;gap:4px;margin-top:3px;justify-content:center}
+  label.fld{display:block;margin-bottom:8px}
+  label.fld span{display:block;font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px}
+  label.fld input,label.fld textarea,label.fld select{width:100%}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  /* abilities */
+  .abil{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .ab{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center}
+  .ab .l{font-size:10px;color:var(--dim);text-transform:uppercase}
+  .ab .mod{font-size:22px;font-weight:800}
+  .ab input{width:48px;text-align:center;margin-top:3px;font-family:ui-monospace,monospace}
+  .lst{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;row-gap:1px}
+  .skl{display:flex;align-items:center;gap:6px;font-size:12.5px;padding:3px 0;cursor:pointer;border:none;background:transparent;color:var(--ink);text-align:left;width:100%}
+  .skl .m{width:11px;font-size:10px}
+  .skl .v{font-weight:700;font-family:ui-monospace,monospace;width:28px}
+  .foot{text-align:center;color:var(--dim);font-size:11.5px;padding:18px 0}
+  @media print{
+    header,nav,.noprint,.addbtn,.del,.chip,.pip,.cbtn{display:none !important}
+    body{background:#fff;color:#000}main{background:#fff}
+    .panel,.item{break-inside:avoid;border-color:#ccc}
+    input,textarea,select{border:none;color:#000;background:transparent}
+    .att{color:#1F5C8B}.sav{color:#6A3D8C}.soin{color:#4E6B2E}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="hrow">
+      <select id="charSel" onchange="switchChar(this.value)"></select>
+      <button class="icon" title="Nouveau" onclick="newChar()">＋</button>
+      <button class="icon ghost" title="Dupliquer" onclick="dupChar()">⧉</button>
+      <button class="icon ghost" title="Supprimer" onclick="delChar()">🗑</button>
+      <button class="icon ghost noprint" title="Exporter JSON" onclick="exportChar()">⭳</button>
+      <button class="icon ghost noprint" title="Importer JSON" onclick="document.getElementById('imp').click()">⭱</button>
+      <button class="icon ghost noprint" title="Partager ce perso (lien)" onclick="shareLink()">🔗</button>
+      <button class="icon ghost noprint" title="Imprimer / PDF" onclick="window.print()">🖨</button>
+      <input type="file" id="imp" accept="application/json" style="display:none" onchange="importChar(event)">
+    </div>
+  </header>
+  <nav id="tabs"></nav>
+  <main id="main"></main>
+  <div class="foot">Grimoire · créateur de fiche D&amp;D 2024 — modificateurs, sauvegardes, compétences et CA calculés automatiquement. Données gardées sur cet appareil ; exporte en JSON pour partager.</div>
+</div>
+
+<script>
+"use strict";
+const LSKEY="grimoire-dnd-v2";
+const JET_TYPES=[["att","Att."],["sav","Sauv."],["soin","Soin"],["none","—"],["rea","Réac."]];
+const COIN_KEYS=[["pp","PP"],["po","PO"],["pe","PE"],["pa","PA"],["pc","PC"]];
+const ABIL_KEYS=[["for","Force"],["dex","Dextérité"],["con","Constitution"],["int","Intelligence"],["sag","Sagesse"],["cha","Charisme"]];
+const ABIL_SHORT={for:"For",dex:"Dex",con:"Con",int:"Int",sag:"Sag",cha:"Cha"};
+const SKILL_DEFS=[
+  ["acrobaties","Acrobaties","dex"],["arcanes","Arcanes","int"],["athletisme","Athlétisme","for"],
+  ["discretion","Discrétion","dex"],["dressage","Dressage","sag"],["escamotage","Escamotage","dex"],
+  ["histoire","Histoire","int"],["intimidation","Intimidation","cha"],["intuition","Intuition","sag"],
+  ["investigation","Investigation","int"],["medecine","Médecine","sag"],["nature","Nature","int"],
+  ["perception","Perception","sag"],["persuasion","Persuasion","cha"],["religion","Religion","int"],
+  ["representation","Représentation","cha"],["survie","Survie","sag"],["tromperie","Tromperie","cha"],
+];
+const ARMOR_TYPES=[["aucune","Aucune"],["legere","Légère"],["intermediaire","Intermédiaire"],["lourde","Lourde"]];
+const ARMOR_TYPES2=[["legere","Légère"],["intermediaire","Intermédiaire"],["lourde","Lourde"],["bouclier","Bouclier"]];
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const mod=s=>Math.floor(((parseInt(s,10)||10)-10)/2);
+const pb=lv=>Math.floor(((parseInt(lv,10)||1)-1)/4)+2;
+const fmt=n=>(n>=0?"+":"")+n;
+
+/* ---- factory ---- */
+function blankChar(name){
+  return {id:uid(),name:name||"Nouveau perso",klass:"",subclass:"",level:1,race:"",background:"",
+    abilities:{for:10,dex:10,con:10,int:10,sag:10,cha:10},
+    saveProf:{for:false,dex:false,con:false,int:false,sag:false,cha:false},
+    skills:{}, svOv:{}, skOv:{}, customSkills:[], spellAbil:"aucune",
+    hpMax:8,hpCur:8,hpTmp:0,speed:"9 m",
+    armors:[], ov:{}, inspiration:false,
+    weapons:[], slots:{}, resources:[], conc:null, spells:[],
+    traits:[], langs:"", profW:"", profA:"", profT:"",
+    coins:{pp:0,po:0,pe:0,pa:0,pc:0}, items:[], notes:"", xp:0, xpNext:0};
+}
+const sp=(name,level,prepared,conc,jt,jv,desc)=>({id:uid(),name,level,prepared,conc,jt,jv,desc});
+const wp=(name,atk,dmg,type,props)=>({id:uid(),name,atk,dmg,type,props,equipped:true,desc:""});
+const ar=(name,type,base,equipped)=>({id:uid(),name,type,base,equipped,desc:""});
+const tr=(name,desc)=>({id:uid(),name,desc});
+const it=(name,qty,note)=>({id:uid(),name,qty,note});
+
+function merwyn(){
+  const c=blankChar("Merwÿn");
+  Object.assign(c,{klass:"Druide",subclass:"Cercle de la Terre",level:3,race:"Génasi de la terre",background:"Sage",
+    abilities:{for:14,dex:16,con:16,int:11,sag:16,cha:6},
+    saveProf:{for:false,dex:false,con:false,int:true,sag:true,cha:false},
+    skills:{arcanes:1,histoire:1,medecine:1,nature:1},
+    spellAbil:"sag", hpMax:19,hpCur:19,hpTmp:0,speed:"9 m", inspiration:false, ov:{},
+    armors:[ar("Armure de cuir clouté","legere",12,true),ar("Bouclier","bouclier",2,false)],
+    weapons:[wp("Bâton","+4","1d6+2","contondant","polyvalente (1d8+2)"),wp("Serpe","+4","1d4+2","tranchant","légère")],
+    slots:{1:{max:4,used:0},2:{max:2,used:0}},
+    resources:[{id:uid(),name:"Forme sauvage",max:2,used:0}],
+    spells:[
+      sp("Faerie Fire",1,true,true,"sav","Dex","Cube 6 m : ratés → avantage à toutes les attaques contre eux."),
+      sp("Enchevêtrement",1,true,true,"sav","For","Zone 6 m : Entravé + terrain difficile."),
+      sp("Croissance d'épines",2,true,true,"none","","2d4 par 1,5 m parcouru, sans jet. Cheese grater."),
+      sp("Rayon de lune",2,true,true,"sav","Con","2d10 radiant · cylindre déplaçable."),
+      sp("Mot de guérison",1,true,false,"soin","(bonus)","1d4+3 · 18 m · action bonus."),
+      sp("Baies nourricières",1,true,false,"soin","","10 baies × 1 PV."),
+      sp("Trait de feu (Aride)",0,false,false,"att","","1d10 feu · 36 m. Attaque principale."),
+      sp("Boule de feu (Aride, niv 5)",3,false,false,"sav","Dex","8d6 feu · sphère 6 m."),
+    ],
+    traits:[
+      tr("Vision dans le noir","Tu vois dans le noir jusqu'à 18 m."),
+      tr("Marche de la terre","Les terrains difficiles ne te ralentissent pas."),
+      tr("Fusionner avec la pierre","Tu peux lancer Passage sans trace ; recharge à chaque repos."),
+      tr("Chercheur (Sage)","Tu sais où trouver une information ou qui la détient."),
+    ],
+    langs:"Commun, Elfique, Primordial, Sylvestre, Druidique",
+    profW:"Gourdin, dague, fléchette, javeline, masse d'armes, bâton, cimeterre, fronde, serpe, lance",
+    profA:"Légères, intermédiaires, boucliers", profT:"Kit d'herboriste",
+    coins:{pp:0,po:17,pe:0,pa:9,pc:83},
+    items:[
+      it("Potion de résistance à la foudre",1,"Immunité + −5 dégâts foudre"),
+      it("Pâte lustucuit",1,"Soin 1d4"),
+      it("Feuilles brumeuses",2,"Potion de brouillard"),
+      it("Gelée pour les éléments",3,"Protection élémentaire"),
+      it("Gui",1,"→ Baies nourricières"),
+      it("Kit d'herboriste",1,""),
+    ],
+    xp:586, xpNext:836,
+    notes:"Contrôleur + seul soigneur du groupe (guerrier, sorcière, druide). Un seul sort de concentration à la fois."});
+  return c;
+}
+
+function migrate(c){
+  if(!c.armors){c.armors=[];if(c.armor&&c.armor.type&&c.armor.type!=="aucune")c.armors.push(ar("Armure",c.armor.type,c.armor.base||10,true));if(c.armor&&c.armor.shield)c.armors.push(ar("Bouclier","bouclier",2,true));}
+  delete c.armor;
+  if(!c.ov)c.ov={}; if(c.inspiration===undefined)c.inspiration=false;
+  if(!c.weapons)c.weapons=[]; if(!c.traits)c.traits=[]; if(!c.skills)c.skills={};
+  if(!c.svOv)c.svOv={}; if(!c.skOv)c.skOv={}; if(!c.customSkills)c.customSkills=[];
+  (c.weapons||[]).forEach(w=>{if(w.equipped===undefined)w.equipped=true;if(w.desc===undefined)w.desc="";});
+  (c.armors||[]).forEach(a=>{if(a.desc===undefined)a.desc="";});
+  if(c.xp===undefined)c.xp=0; if(c.xpNext===undefined)c.xpNext=0;
+  return c;
+}
+let state, tab="combat";
+function load(){try{const d=JSON.parse(localStorage.getItem(LSKEY));if(d&&d.chars&&d.chars.length){state=d;state.chars.forEach(migrate);return;}}catch(e){}
+  const m=merwyn();state={chars:[m],cur:m.id};}
+function save(){try{localStorage.setItem(LSKEY,JSON.stringify(state));}catch(e){}}
+const cur=()=>state.chars.find(c=>c.id===state.cur)||state.chars[0];
+
+/* ---- derived ---- */
+const aMod=(c,k)=>mod(c.abilities[k]);
+const saveMod=(c,k)=>aMod(c,k)+(c.saveProf[k]?pb(c.level):0);
+const saveModDisp=(c,k)=>(c.svOv&&c.svOv[k]!==undefined&&c.svOv[k]!=="")?(parseInt(c.svOv[k],10)||0):saveMod(c,k);
+function skillMod(c,key,abil){const lv=c.skills[key]||0;const b=pb(c.level);return aMod(c,abil)+(lv===1?b:lv===2?2*b:0);}
+const skillModDisp=(c,key,abil)=>(c.skOv&&c.skOv[key]!==undefined&&c.skOv[key]!=="")?(parseInt(c.skOv[key],10)||0):skillMod(c,key,abil);
+const passive=c=>10+skillModDisp(c,"perception","sag");
+const initMod=c=>aMod(c,"dex");
+const hasCast=c=>c.spellAbil&&c.spellAbil!=="aucune";
+const spellDC=c=>hasCast(c)?8+pb(c.level)+aMod(c,c.spellAbil):null;
+const spellAtk=c=>hasCast(c)?pb(c.level)+aMod(c,c.spellAbil):null;
+function autoAC(c){const dx=aMod(c,"dex");let best=null,shield=0;(c.armors||[]).forEach(a=>{if(!a.equipped)return;
+  if(a.type==="bouclier"){shield+=parseInt(a.base,10)||2;return;}
+  let d=a.type==="intermediaire"?Math.min(dx,2):a.type==="lourde"?0:dx;const v=(parseInt(a.base,10)||10)+d;if(best==null||v>best)best=v;});
+  return (best!=null?best:10+dx)+shield;}
+const hasOv=(c,k)=>c.ov&&c.ov[k]!==undefined&&c.ov[k]!=="";
+const ovOr=(c,k,auto)=>hasOv(c,k)?(parseInt(c.ov[k],10)||0):auto;
+const dispAC=c=>ovOr(c,"ca",autoAC(c));
+const dispInit=c=>ovOr(c,"init",initMod(c));
+const dispPerc=c=>ovOr(c,"perc",passive(c));
+const dispPB=c=>ovOr(c,"pb",pb(c.level));
+const dispDC=c=>ovOr(c,"dc",spellDC(c)||0);
+const dispAtk=c=>ovOr(c,"atk",spellAtk(c)||0);
+
+/* ---- char mgmt ---- */
+function switchChar(id){state.cur=id;save();render();}
+function newChar(){const c=blankChar();state.chars.push(c);state.cur=c.id;save();render();}
+function dupChar(){const c=JSON.parse(JSON.stringify(cur()));c.id=uid();c.name+=" (copie)";state.chars.push(c);state.cur=c.id;save();render();}
+function delChar(){if(state.chars.length<=1){alert("Garde au moins un perso.");return;}if(!confirm("Supprimer "+cur().name+" ?"))return;
+  state.chars=state.chars.filter(c=>c.id!==state.cur);state.cur=state.chars[0].id;save();render();}
+function exportChar(){const c=cur();const b=new Blob([JSON.stringify(c,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=(c.name||"perso").replace(/\s+/g,"_")+".json";a.click();}
+function importChar(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const c=JSON.parse(r.result);c.id=uid();migrate(c);state.chars.push(c);state.cur=c.id;save();render();}catch(err){alert("JSON invalide.");}};
+  r.readAsText(f);e.target.value="";}
+function shareLink(){const c=cur();try{
+  const data=btoa(unescape(encodeURIComponent(JSON.stringify(c))));
+  const url=location.origin+location.pathname+"#p="+data;
+  const done=()=>alert(url.length>7000
+    ? "Lien copié — mais ce perso est volumineux, le lien peut être tronqué par certains navigateurs. Pour un partage sûr, préfère l'export JSON (⭳)."
+    : "Lien copié ! Envoie-le à qui tu veux : en l'ouvrant, le perso s'ajoute à sa fiche (copie modifiable de son côté).");
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done,()=>prompt("Copie ce lien :",url));
+  else prompt("Copie ce lien :",url);
+}catch(e){alert("Impossible de générer le lien.");}}
+function checkSharedLink(){const h=location.hash||"";if(h.indexOf("#p=")!==0)return;
+  try{const c=JSON.parse(decodeURIComponent(escape(atob(h.slice(3)))));
+    if(c&&c.name&&confirm("Charger le perso partagé « "+c.name+" » dans ta fiche ?")){c.id=uid();migrate(c);state.chars.push(c);state.cur=c.id;save();}
+  }catch(e){}
+  try{history.replaceState(null,"",location.pathname);}catch(e){location.hash="";}}
+
+/* ---- updates ---- */
+function setF(k,v){cur()[k]=v;save();}
+function setNum(k,v){cur()[k]=v===""?0:(parseInt(v,10)||0);save();}
+function setLevel(v){cur().level=Math.max(1,Math.min(20,parseInt(v,10)||1));save();render();}
+function setAbil(k,v){cur().abilities[k]=Math.max(1,parseInt(v,10)||10);save();renderTab();}
+function setSpellAbil(v){cur().spellAbil=v;save();renderTab();}
+function toggleSave(k){cur().saveProf[k]=!cur().saveProf[k];save();renderTab();}
+function cycleSkill(key){const c=cur();const v=c.skills[key]||0;const n=(v+1)%3;if(n===0)delete c.skills[key];else c.skills[key]=n;save();renderTab();}
+/* overrides & inspiration */
+function setOv(k,v){cur().ov[k]=v;save();renderTab();}
+function toggleInsp(){cur().inspiration=!cur().inspiration;save();renderTab();}
+/* armors (gérées comme les armes) */
+function addArmor(){cur().armors.push(ar("Armure","legere",11,false));save();renderTab();}
+function setArmor(id,k,v){const a=cur().armors.find(x=>x.id===id);if(!a)return;a[k]=v;save();if(k!=="name"&&k!=="desc")renderTab();}
+function setSvOv(k,v){cur().svOv[k]=v;save();}
+function setSkOv(k,v){cur().skOv[k]=v;save();}
+function addCustomSkill(){cur().customSkills.push({id:uid(),name:"Compétence",mod:"+0"});save();renderTab();}
+function setCustomSkill(id,k,v){const s=cur().customSkills.find(x=>x.id===id);s[k]=v;save();}
+function delCustomSkill(id){cur().customSkills=cur().customSkills.filter(x=>x.id!==id);save();renderTab();}
+function toggleArmorEquip(id,v){const a=cur().armors.find(x=>x.id===id);a.equipped=v;save();renderTab();}
+function delArmor(id){cur().armors=cur().armors.filter(x=>x.id!==id);save();renderTab();}
+/* weapons */
+function addWeapon(){cur().weapons.push(wp("Arme","+0","1d6","type",""));save();renderTab();}
+function setWeapon(id,k,v){const w=cur().weapons.find(x=>x.id===id);w[k]=v;save();}
+function toggleWeaponEquip(id,v){const w=cur().weapons.find(x=>x.id===id);w.equipped=v;save();renderTab();}
+function delWeapon(id){cur().weapons=cur().weapons.filter(x=>x.id!==id);save();renderTab();}
+/* hp / slots / res */
+function hp(d){const c=cur();if(d<0){let t=-d;const ft=Math.min(c.hpTmp,t);c.hpTmp-=ft;t-=ft;c.hpCur=Math.max(0,c.hpCur-t);}else c.hpCur=Math.min(c.hpMax,c.hpCur+d);save();renderTab();}
+function setHpTmp(d){const c=cur();c.hpTmp=Math.max(0,c.hpTmp+d);save();renderTab();}
+function setSlotMax(lv,v){const c=cur();const n=Math.max(0,parseInt(v,10)||0);if(n===0)delete c.slots[lv];else c.slots[lv]={max:n,used:Math.min(c.slots[lv]?c.slots[lv].used:0,n)};save();renderTab();}
+function toggleSlot(lv,i){const s=cur().slots[lv];const av=s.max-s.used;s.used=i<av?s.max-i:s.max-(i+1);save();renderTab();}
+function addRes(){cur().resources.push({id:uid(),name:"Ressource",max:1,used:0});save();renderTab();}
+function setRes(id,k,v){const r=cur().resources.find(x=>x.id===id);if(k==="name")r.name=v;else{r[k]=Math.max(0,parseInt(v,10)||0);if(r.used>r.max)r.used=r.max;}save();if(k!=="name")renderTab();}
+function toggleRes(id,i){const r=cur().resources.find(x=>x.id===id);const av=r.max-r.used;r.used=i<av?r.max-i:r.max-(i+1);save();renderTab();}
+function delRes(id){cur().resources=cur().resources.filter(x=>x.id!==id);save();renderTab();}
+function longRest(){const c=cur();Object.values(c.slots).forEach(s=>s.used=0);c.resources.forEach(r=>r.used=0);c.conc=null;c.hpCur=c.hpMax;c.hpTmp=0;save();renderTab();}
+function shortRest(){save();renderTab();}
+function toggleConc(id){const c=cur();c.conc=c.conc===id?null:id;save();renderTab();}
+/* spells */
+function addSpell(){cur().spells.push(sp("Nouveau sort",1,true,false,"none","",""));save();renderTab();}
+function setSpell(id,k,v){const s=cur().spells.find(x=>x.id===id);if(k==="level")s.level=Math.max(0,Math.min(9,parseInt(v,10)||0));else s[k]=v;save();if(k==="jt"||k==="level")renderTab();}
+function toggleSpellFlag(id,k){const s=cur().spells.find(x=>x.id===id);s[k]=!s[k];if(k==="conc"&&!s[k]&&cur().conc===id)cur().conc=null;save();renderTab();}
+function delSpell(id){const c=cur();c.spells=c.spells.filter(x=>x.id!==id);if(c.conc===id)c.conc=null;save();renderTab();}
+/* traits */
+function addTrait(){cur().traits.push(tr("Trait",""));save();renderTab();}
+function setTrait(id,k,v){const t=cur().traits.find(x=>x.id===id);t[k]=v;save();}
+function delTrait(id){cur().traits=cur().traits.filter(x=>x.id!==id);save();renderTab();}
+/* items */
+function addItem(){cur().items.push(it("Objet",1,""));save();renderTab();}
+function setItem(id,k,v){const o=cur().items.find(x=>x.id===id);if(k==="qty")o.qty=Math.max(0,parseInt(v,10)||0);else o[k]=v;save();}
+function itemQty(id,d){const o=cur().items.find(x=>x.id===id);o.qty=Math.max(0,(o.qty||0)+d);save();renderTab();}
+function delItem(id){cur().items=cur().items.filter(x=>x.id!==id);save();renderTab();}
+function setCoin(k,d){const c=cur();c.coins[k]=Math.max(0,(c.coins[k]||0)+d);save();renderTab();}
+
+/* ---- render ---- */
+const esc=s=>(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const jetLabel=(t,v)=>t==="att"?"Att. "+(v||""):t==="sav"?"Sauv. "+(v||""):t==="soin"?("Soin "+(v||"")).trim():t==="rea"?"Réaction":"—";
+
+function render(){
+  document.getElementById("charSel").innerHTML=state.chars.map(c=>`<option value="${c.id}" ${c.id===state.cur?"selected":""}>${esc(c.name)} — ${esc(c.klass)} ${c.level}</option>`).join("");
+  const T=[["combat","Combat"],["spells","Sorts"],["equip","Équipement"],["perso","Perso"],["bag","Sac"],["id","Identité"]];
+  document.getElementById("tabs").innerHTML=T.map(([k,l])=>`<button class="${tab===k?"on":""}" onclick="setTab('${k}')">${l}</button>`).join("");
+  renderTab();
+}
+function setTab(t){tab=t;render();}
+function renderTab(){const c=cur();const M=document.getElementById("main");
+  M.innerHTML={combat:combatView,spells:spellsView,equip:equipView,perso:persoView,bag:bagView,id:idView}[tab](c);}
+
+function statBox(l,v){return `<div class="stat"><div class="v">${v}</div><div class="l">${l}</div></div>`;}
+function statE(label,val,oc){return `<div class="stat"><input value="${val}" onchange="${oc}" style="width:100%;text-align:center;background:transparent;border:none;font-size:19px;font-weight:800;font-family:ui-monospace,monospace;color:var(--ink)"><div class="l">${label}</div></div>`;}
+function combatView(c){
+  const cc=c.spells.find(s=>s.id===c.conc);
+  const dcShown=(hasCast(c)||hasOv(c,"dc"))?String(dispDC(c)):"—";
+  const atkShown=(hasCast(c)||hasOv(c,"atk"))?fmt(dispAtk(c)):"—";
+  let h=`<div class="grid g-stats">
+    ${statE("CA",dispAC(c),"setOv('ca',this.value)")}
+    ${statE("PV max",c.hpMax,"setNum('hpMax',this.value);renderTab()")}
+    ${statE("Init",fmt(dispInit(c)),"setOv('init',this.value)")}
+    ${statE("Perc.",dispPerc(c),"setOv('perc',this.value)")}
+    ${statE("DD",dcShown,"setOv('dc',this.value)")}
+    ${statE("Atq",atkShown,"setOv('atk',this.value)")}
+    ${statE("Maîtrise",fmt(dispPB(c)),"setOv('pb',this.value)")}
+    ${statE("Niveau",c.level,"setLevel(this.value)")}
+  </div>
+  <button onclick="toggleInsp()" style="display:flex;align-items:center;gap:8px;width:100%;margin-bottom:12px;background:${c.inspiration?"#2C2A14":"var(--panel)"};border:1px solid ${c.inspiration?"var(--gold)":"var(--line)"};border-radius:10px;padding:9px 12px;cursor:pointer">
+    <span style="font-size:17px;color:${c.inspiration?"var(--gold)":"var(--line)"}">${c.inspiration?"★":"☆"}</span>
+    <b style="color:${c.inspiration?"var(--gold)":"var(--dim)"}">Inspiration</b>
+    <span class="small dim" style="margin-left:auto">${c.inspiration?"disponible — clique pour dépenser":"clique pour cocher"}</span>
+  </button>`;
+  h+=cc?`<div class="conc-on"><div class="row" style="min-width:0"><span style="color:var(--conc)">✦</span><span class="dim small">Concentration :</span><b>${esc(cc.name)}</b></div><button class="cbtn on" onclick="toggleConc('${cc.id}')">Lâcher ✕</button></div>`
+    :`<div class="conc-off">Aucune concentration — pose un sort <b style="color:var(--conc)">[C]</b> depuis l'onglet Sorts.</div>`;
+  h+=`<div class="panel"><div class="ptitle">❤ Points de vie<span class="sub">PV actuels / max</span></div>
+    <div class="row between"><div class="mono"><span style="font-size:30px;font-weight:800;color:${c.hpCur===0?"var(--conc)":"var(--ink)"}">${c.hpCur}</span><span class="dim"> / </span><input class="s mono" value="${c.hpMax}" onchange="setNum('hpMax',this.value);renderTab()" style="width:50px;font-size:18px;font-weight:800">${c.hpTmp>0?` <span style="color:var(--atk)">+${c.hpTmp}</span>`:""}</div>
+    <div class="row" style="gap:4px"><button class="chip" style="width:34px" onclick="hp(-5)">−5</button><button class="chip" style="width:34px" onclick="hp(-1)">−1</button><button class="chip" style="width:34px;background:var(--mossDk)" onclick="hp(1)">+1</button><button class="chip" style="width:34px;background:var(--mossDk)" onclick="hp(5)">+5</button></div></div>
+    <div class="row mt small dim" style="gap:6px">PV temp <button class="chip" onclick="setHpTmp(-1)">−</button><span class="mono" style="min-width:18px;text-align:center;color:var(--atk)">${c.hpTmp}</span><button class="chip" onclick="setHpTmp(1)">+</button></div></div>`;
+  // slots 1-9
+  h+=`<div class="panel"><div class="ptitle">✦ Emplacements de sorts<span class="sub">règle le max par niveau</span></div>`;
+  for(let lv=1;lv<=9;lv++){const s=c.slots[lv];const max=s?s.max:0;let pips="";
+    if(s)for(let i=0;i<s.max;i++){const on=i<(s.max-s.used);pips+=`<button class="pip ${on?"on":""}" onclick="toggleSlot(${lv},${i})"></button>`;}
+    h+=`<div class="row mt" style="gap:8px"><span class="small dim" style="width:50px">Niv ${lv}</span>
+      <input class="s" value="${max||""}" placeholder="0" onchange="setSlotMax(${lv},this.value)" style="width:42px">
+      <div class="pips">${pips}</div></div>`;}
+  h+=`</div>`;
+  // resources
+  h+=`<div class="panel"><div class="ptitle">◆ Ressources<span class="sub">forme sauvage, rage, ki…</span></div>`;
+  c.resources.forEach(r=>{let pips="";for(let i=0;i<r.max;i++){const on=i<(r.max-r.used);pips+=`<button class="pip gold ${on?"on":""}" onclick="toggleRes('${r.id}',${i})"></button>`;}
+    h+=`<div class="row mt" style="gap:6px"><input class="nm" style="flex:1;background:transparent;border:none" value="${esc(r.name)}" oninput="setRes('${r.id}','name',this.value)"><input class="s" value="${r.max}" onchange="setRes('${r.id}','max',this.value)" style="width:38px"><div class="pips">${pips}</div><button class="del" onclick="delRes('${r.id}')">✕</button></div>`;});
+  h+=`<button class="addbtn" onclick="addRes()">＋ Ajouter une ressource</button>
+    <button onclick="longRest()" style="width:100%;margin-top:8px;color:var(--moss);border-color:var(--mossDk)">↺ Repos (récupère PV, emplacements & ressources)</button></div>`;
+  return h;
+}
+
+function jetSelect(s){return `<select class="jetsel ${s.jt}" onchange="setSpell('${s.id}','jt',this.value)" style="padding:3px 5px">`+JET_TYPES.map(([v,l])=>`<option value="${v}" ${s.jt===v?"selected":""}>${l}</option>`).join("")+`</select>`;}
+function spellsView(c){
+  let h=`<h3 class="sec">Sorts <span class="dim small" style="font-weight:400">· ★ préparé · [C] concentration · niv 0 = cantrip</span></h3>`;
+  [...c.spells].sort((a,b)=>a.level-b.level).forEach(s=>{const active=c.conc===s.id;
+    h+=`<div class="item ${active?"active":""}"><div class="line1">
+      <button class="star ${s.prepared?"on":""}" title="Préparé" onclick="toggleSpellFlag('${s.id}','prepared')">★</button>
+      <input class="nm" value="${esc(s.name)}" oninput="setSpell('${s.id}','name',this.value)">
+      <span class="small dim">niv</span><input class="s" value="${s.level}" onchange="setSpell('${s.id}','level',this.value)" style="width:34px">
+      ${jetSelect(s)}<input class="s" placeholder="Dex/+5" value="${esc(s.jv)}" oninput="setSpell('${s.id}','jv',this.value)" style="width:54px">
+      <button class="cbtn ${s.conc?(active?"on":""):""}" style="${s.conc?"":"opacity:.45"}" onclick="${s.conc?`toggleConc('${s.id}')`:`toggleSpellFlag('${s.id}','conc')`}">[C]</button>
+      <button class="del" onclick="delSpell('${s.id}')">🗑</button></div>
+      <textarea class="d" oninput="setSpell('${s.id}','desc',this.value)" placeholder="effet, dés…">${esc(s.desc)}</textarea></div>`;});
+  h+=`<button class="addbtn" onclick="addSpell()">＋ Ajouter un sort</button>`;
+  return h;
+}
+
+function equipView(c){
+  let h=`<div class="panel"><div class="ptitle">🛡 Armures & boucliers<span class="sub">CA actuelle : ${dispAC(c)}</span></div>`;
+  (c.armors||[]).forEach(a=>{
+    h+=`<div class="item"><div class="line1">
+      <label class="row small" style="gap:4px;cursor:pointer" title="Équipé"><input type="checkbox" style="width:auto" ${a.equipped?"checked":""} onchange="toggleArmorEquip('${a.id}',this.checked)">éq.</label>
+      <input class="nm" value="${esc(a.name)}" oninput="setArmor('${a.id}','name',this.value)">
+      <select onchange="setArmor('${a.id}','type',this.value)" style="font-size:12px;padding:3px 5px">${ARMOR_TYPES2.map(([v,l])=>`<option value="${v}" ${a.type===v?"selected":""}>${l}</option>`).join("")}</select>
+      <input class="s" value="${a.base}" onchange="setArmor('${a.id}','base',this.value)" style="width:46px" title="CA de base (ou bonus du bouclier)">
+      <button class="del" onclick="delArmor('${a.id}')">🗑</button>
+    </div>
+    <textarea class="d" oninput="setArmor('${a.id}','desc',this.value)" placeholder="caractéristiques spéciales (résistances, propriétés magiques…)">${esc(a.desc||"")}</textarea></div>`;
+  });
+  h+=`<button class="addbtn" onclick="addArmor()">＋ Ajouter une armure / un bouclier</button>
+    <p class="small dim mt">Coche « éq. » pour équiper. Légère = +Dex · Intermédiaire = +Dex (max 2) · Lourde = pas de Dex · Bouclier = ajoute sa valeur. La CA finale reste forçable à la main dans l'onglet Combat.</p></div>`;
+  h+=`<h3 class="sec">Armes équipées</h3>`;
+  c.weapons.forEach(w=>{h+=`<div class="item"><div class="line1">
+    <label class="row small" style="gap:4px;cursor:pointer" title="Équipé"><input type="checkbox" style="width:auto" ${w.equipped?"checked":""} onchange="toggleWeaponEquip('${w.id}',this.checked)">éq.</label>
+    <input class="nm" value="${esc(w.name)}" oninput="setWeapon('${w.id}','name',this.value)">
+    <input class="s att" value="${esc(w.atk)}" oninput="setWeapon('${w.id}','atk',this.value)" style="width:48px;font-weight:700" title="Attaque">
+    <input class="s mono" value="${esc(w.dmg)}" oninput="setWeapon('${w.id}','dmg',this.value)" style="width:64px" title="Dégâts">
+    <button class="del" onclick="delWeapon('${w.id}')">🗑</button></div>
+    <div class="row" style="gap:6px;margin-top:5px">
+      <input value="${esc(w.type)}" oninput="setWeapon('${w.id}','type',this.value)" placeholder="type (tranchant…)" class="small" style="flex:1;background:transparent;border:none;border-bottom:1px solid var(--line);color:var(--dim)">
+      <input value="${esc(w.props)}" oninput="setWeapon('${w.id}','props',this.value)" placeholder="propriétés (finesse, polyvalente…)" class="small" style="flex:2;background:transparent;border:none;border-bottom:1px solid var(--line);color:var(--dim)">
+    </div>
+    <textarea class="d" oninput="setWeapon('${w.id}','desc',this.value)" placeholder="caractéristiques spéciales (arme magique, effets…)">${esc(w.desc||"")}</textarea></div>`;});
+  h+=`<button class="addbtn" onclick="addWeapon()">＋ Ajouter une arme</button>`;
+  return h;
+}
+
+function persoView(c){
+  const b=pb(c.level);
+  const mInput=(val,oc)=>`<input value="${val}" onchange="${oc}" class="mono" style="width:46px;text-align:center;font-weight:700;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:3px">`;
+  let h=`<div class="panel"><div class="ptitle">⭐ Expérience<span class="sub">niveau ${c.level}</span></div>
+    <div class="row" style="gap:10px;flex-wrap:wrap">
+      <label class="row small" style="gap:6px">XP actuel <input class="s" value="${c.xp||0}" onchange="setNum('xp',this.value);renderTab()" style="width:84px;text-align:right"></label>
+      <label class="row small" style="gap:6px">Prochain niveau <input class="s" value="${c.xpNext||0}" onchange="setNum('xpNext',this.value);renderTab()" style="width:84px;text-align:right"></label>
+      <span class="small dim" style="margin-left:auto">Reste : <b style="color:var(--ink)">${Math.max(0,(c.xpNext||0)-(c.xp||0))}</b></span>
+    </div></div>
+    <div class="abil">`;
+  ABIL_KEYS.forEach(([k,l])=>{h+=`<div class="ab"><div class="l">${l}</div><div class="mod">${fmt(aMod(c,k))}</div><input value="${c.abilities[k]}" onchange="setAbil('${k}',this.value)"></div>`;});
+  h+=`</div>`;
+  h+=`<div class="panel"><div class="ptitle">Jets de sauvegarde<span class="sub">● maîtrise +${b} · valeur modifiable</span></div><div style="display:flex;flex-direction:column;gap:4px">`;
+  ABIL_KEYS.forEach(([k,l])=>{const on=c.saveProf[k];h+=`<div class="row" style="gap:8px">
+    <button onclick="toggleSave('${k}')" title="Maîtrise" style="background:none;border:none;cursor:pointer;padding:0;width:14px;font-size:13px;color:${on?'var(--gold)':'var(--line)'}">●</button>
+    ${mInput(fmt(saveModDisp(c,k)),`setSvOv('${k}',this.value)`)}
+    <span style="color:${on?'var(--ink)':'var(--dim)'}">${l}</span></div>`;});
+  h+=`</div></div>`;
+  h+=`<div class="panel"><div class="ptitle">Compétences<span class="sub">● maîtrise · ◆ expertise · valeur modifiable</span></div><div style="display:flex;flex-direction:column;gap:4px">`;
+  SKILL_DEFS.forEach(([key,name,ab])=>{const lv=c.skills[key]||0;const mk=lv===2?"◆":lv===1?"●":"○";
+    h+=`<div class="row" style="gap:8px">
+      <button onclick="cycleSkill('${key}')" title="Maîtrise / Expertise" style="background:none;border:none;cursor:pointer;padding:0;width:14px;font-size:13px;color:${lv?'var(--gold)':'var(--line)'}">${mk}</button>
+      ${mInput(fmt(skillModDisp(c,key,ab)),`setSkOv('${key}',this.value)`)}
+      <span style="color:${lv?'var(--ink)':'var(--dim)'};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${name}</span>
+      <span class="small dim" style="margin-left:auto">${ABIL_SHORT[ab]}</span></div>`;});
+  c.customSkills.forEach(s=>{h+=`<div class="row" style="gap:8px">
+      <span style="width:14px;color:var(--moss);text-align:center">＋</span>
+      ${mInput(esc(s.mod),`setCustomSkill('${s.id}','mod',this.value)`)}
+      <input value="${esc(s.name)}" oninput="setCustomSkill('${s.id}','name',this.value)" style="flex:1;min-width:60px;background:transparent;border:none;border-bottom:1px solid var(--line);color:var(--ink);padding:2px 0">
+      <button class="del" onclick="delCustomSkill('${s.id}')">✕</button></div>`;});
+  h+=`</div><button class="addbtn" onclick="addCustomSkill()" style="margin-top:8px">＋ Ajouter une compétence personnalisée</button>
+    <p class="small dim mt">Perception passive : <b style="color:var(--ink)">${passive(c)}</b> · Initiative : <b style="color:var(--ink)">${fmt(initMod(c))}</b></p></div>`;
+  // traits
+  h+=`<h3 class="sec">Traits & capacités</h3>`;
+  c.traits.forEach(t=>{h+=`<div class="item"><div class="line1"><input class="nm" value="${esc(t.name)}" oninput="setTrait('${t.id}','name',this.value)"><button class="del" onclick="delTrait('${t.id}')">🗑</button></div><textarea class="d" oninput="setTrait('${t.id}','desc',this.value)" placeholder="description">${esc(t.desc)}</textarea></div>`;});
+  h+=`<button class="addbtn" onclick="addTrait()">＋ Ajouter un trait / une capacité</button>`;
+  // langs + profs
+  h+=`<div class="panel mt"><div class="ptitle">Langues & maîtrises</div>
+    <label class="fld"><span>Langues</span><input value="${esc(c.langs)}" oninput="setF('langs',this.value)"></label>
+    <label class="fld"><span>Armes</span><input value="${esc(c.profW)}" oninput="setF('profW',this.value)"></label>
+    <div class="two"><label class="fld"><span>Armures</span><input value="${esc(c.profA)}" oninput="setF('profA',this.value)"></label>
+    <label class="fld"><span>Outils</span><input value="${esc(c.profT)}" oninput="setF('profT',this.value)"></label></div></div>`;
+  return h;
+}
+
+function bagView(c){
+  let h=`<div class="panel"><div class="ptitle">⛁ Bourse</div><div class="coins">`;
+  COIN_KEYS.forEach(([k,l])=>{h+=`<div class="coin"><div class="l">${l}</div><div class="v">${c.coins[k]||0}</div><div class="b"><button class="chip" onclick="setCoin('${k}',-1)">−</button><button class="chip" onclick="setCoin('${k}',1)">+</button></div></div>`;});
+  h+=`</div></div><h3 class="sec">Objets & consommables</h3>`;
+  c.items.forEach(o=>{h+=`<div class="item"><div class="line1"><input class="nm" value="${esc(o.name)}" oninput="setItem('${o.id}','name',this.value)"><button class="chip" onclick="itemQty('${o.id}',-1)">−</button><span class="mono" style="min-width:18px;text-align:center">${o.qty}</span><button class="chip" onclick="itemQty('${o.id}',1)">+</button><button class="del" onclick="delItem('${o.id}')">🗑</button></div><input value="${esc(o.note)}" oninput="setItem('${o.id}','note',this.value)" placeholder="effet / note" class="small" style="width:100%;margin-top:5px;background:transparent;border:none;color:var(--dim)"></div>`;});
+  h+=`<button class="addbtn" onclick="addItem()">＋ Ajouter un objet</button>`;
+  return h;
+}
+
+function fld(label,key,val){return `<label class="fld"><span>${label}</span><input value="${esc(val)}" oninput="setF('${key}',this.value)"></label>`;}
+function idView(c){
+  return `<div class="panel">
+    <label class="fld"><span>Nom</span><input value="${esc(c.name)}" oninput="setF('name',this.value)"></label>
+    <div class="two">${fld("Classe","klass",c.klass)}<label class="fld"><span>Niveau (1–20)</span><input value="${c.level}" onchange="setLevel(this.value)"></label></div>
+    ${fld("Sous-classe","subclass",c.subclass)}
+    <div class="two">${fld("Race / espèce","race",c.race)}${fld("Background","background",c.background)}</div>
+    <div class="two">${fld("Vitesse","speed",c.speed)}
+      <label class="fld"><span>Carac. d'incantation</span><select onchange="setSpellAbil(this.value)"><option value="aucune" ${c.spellAbil==="aucune"?"selected":""}>Aucune</option>${ABIL_KEYS.map(([k,l])=>`<option value="${k}" ${c.spellAbil===k?"selected":""}>${l}</option>`).join("")}</select></label></div>
+    <label class="fld"><span>Notes</span><textarea rows="4" oninput="setF('notes',this.value)">${esc(c.notes)}</textarea></label>
+    <p class="small dim">La carac. d'incantation pilote le calcul automatique du DD et de l'attaque de sort. Monte le niveau ici : maîtrise, sauvegardes et compétences se recalculent, et tu peux régler tes emplacements jusqu'au niveau 9 dans l'onglet Combat.</p>
+  </div>`;
+}
+
+load();checkSharedLink();render();
+</script>
+</body>
+</html>
